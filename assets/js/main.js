@@ -1,229 +1,276 @@
 /**
-* Template Name: iPortfolio
-* Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-* Updated: Jun 29 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
-(function() {
+ * Main Script - Portfolio M Farel Fresh Dani
+ * Lightweight vanilla JS with IntersectionObserver and rAF scroll handling.
+ */
+(function () {
   "use strict";
 
-  /**
-   * Header toggle
-   */
-  const headerToggleBtn = document.querySelector('.header-toggle');
+  const header = document.querySelector("#header");
+  const headerToggleBtn = document.querySelector(".header-toggle");
+  const backdrop = document.querySelector(".header-backdrop");
 
-  function headerToggle() {
-    document.querySelector('#header').classList.toggle('header-show');
-    headerToggleBtn.classList.toggle('bi-list');
-    headerToggleBtn.classList.toggle('bi-x');
-  }
-  headerToggleBtn.addEventListener('click', headerToggle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.header-show')) {
-        headerToggle();
-      }
-    });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
-
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+  function setMenuState(open) {
+    if (!header || !headerToggleBtn) return;
+    header.classList.toggle("header-show", open);
+    headerToggleBtn.setAttribute("aria-expanded", String(open));
+    const icon = headerToggleBtn.querySelector("i");
+    if (icon) {
+      icon.classList.toggle("bi-list", !open);
+      icon.classList.toggle("bi-x", open);
+    }
+    if (backdrop) {
+      backdrop.classList.toggle("is-active", open);
     }
   }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+
+  if (headerToggleBtn && header) {
+    headerToggleBtn.addEventListener("click", () => {
+      setMenuState(!header.classList.contains("header-show"));
     });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener("click", () => setMenuState(false));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header && header.classList.contains("header-show")) {
+      setMenuState(false);
+    }
   });
 
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
-
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
-  }
-  window.addEventListener('load', aosInit);
-
-  /**
-   * Init typed.js
-   */
-  const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
-    let typed_strings = selectTyped.getAttribute('data-typed-items');
-    typed_strings = typed_strings.split(',');
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
-    });
-  }
-
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
-   * Animate the skills items on reveal
-   */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
+  document.querySelectorAll("#navmenu a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (header && header.classList.contains("header-show")) {
+        setMenuState(false);
       }
     });
   });
 
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  // Scroll-top & Navmenu Scrollspy throttled via requestAnimationFrame
+  const scrollTopBtn = document.querySelector("#scroll-top");
+  const navLinks = Array.from(document.querySelectorAll(".navmenu a"));
 
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+  function updateOnScroll() {
+    if (scrollTopBtn) {
+      scrollTopBtn.classList.toggle("active", window.scrollY > 100);
+    }
+
+    const position = window.scrollY + 200;
+    navLinks.forEach((link) => {
+      if (!link.hash) return;
+      const section = document.querySelector(link.hash);
+      if (!section) return;
+      const inView =
+        position >= section.offsetTop &&
+        position <= section.offsetTop + section.offsetHeight;
+      link.classList.toggle("active", inView);
+    });
+  }
+
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          updateOnScroll();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateOnScroll();
+
+  // Lightweight reveal animations via IntersectionObserver
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window && revealItems.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealItems.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // Animate skills progress bars when scrolled into view
+  const skillSections = document.querySelectorAll(".skills-animation");
+  if ("IntersectionObserver" in window && skillSections.length) {
+    const skillsObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll(".progress-bar").forEach((bar) => {
+            const val = bar.getAttribute("aria-valuenow");
+            if (val) bar.style.width = `${val}%`;
+          });
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    skillSections.forEach((section) => skillsObserver.observe(section));
+  } else {
+    skillSections.forEach((section) => {
+      section.querySelectorAll(".progress-bar").forEach((bar) => {
+        const val = bar.getAttribute("aria-valuenow");
+        if (val) bar.style.width = `${val}%`;
       });
     });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
   }
 
-  window.addEventListener("load", initSwiper);
-
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
+  // Typed.js Hero Effect
+  const typedEl = document.querySelector(".typed");
+  if (typedEl && typeof Typed !== "undefined") {
+    const rawItems = typedEl.getAttribute("data-typed-items") || "";
+    const strings = rawItems
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    if (strings.length) {
+      new Typed(".typed", {
+        strings,
+        loop: true,
+        typeSpeed: 90,
+        backSpeed: 45,
+        backDelay: 2000
+      });
     }
-  });
-
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
-    })
   }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
 
+  // PureCounter Stats
+  if (typeof PureCounter !== "undefined" && document.querySelector(".purecounter")) {
+    new PureCounter();
+  }
+
+  // GLightbox Certificate Preview
+  if (typeof GLightbox !== "undefined" && document.querySelector(".glightbox")) {
+    GLightbox({ selector: ".glightbox" });
+  }
+
+  // Portfolio Category Filter with smooth FLIP & staggered reveal animation
+  const filterButtons = document.querySelectorAll(".portfolio-filters .filter-btn");
+  const portfolioItems = Array.from(document.querySelectorAll(".portfolio-item"));
+  const portfolioGrid = document.querySelector(".portfolio-grid");
+
+  if (filterButtons.length && portfolioItems.length) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeFilter = "*";
+    let filterCleanupTimer = null;
+
+    function clearItemAnimationStyles(item) {
+      item.style.transition = "";
+      item.style.transitionDelay = "";
+      item.style.transform = "";
+      item.style.opacity = "";
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter") || "*";
+        if (filter === activeFilter) return;
+        activeFilter = filter;
+
+        filterButtons.forEach((other) => {
+          const isActive = other === btn;
+          other.classList.toggle("filter-active", isActive);
+          other.setAttribute("aria-pressed", String(isActive));
+        });
+
+        if (prefersReducedMotion) {
+          portfolioItems.forEach((item) => {
+            const match = filter === "*" || item.classList.contains(filter);
+            item.classList.toggle("is-hidden", !match);
+          });
+          return;
+        }
+
+        if (filterCleanupTimer) {
+          clearTimeout(filterCleanupTimer);
+          filterCleanupTimer = null;
+        }
+
+        // First: capture current positions of visible cards
+        const firstRects = new Map();
+        portfolioItems.forEach((item) => {
+          clearItemAnimationStyles(item);
+          if (!item.classList.contains("is-hidden")) {
+            firstRects.set(item, item.getBoundingClientRect());
+          }
+        });
+
+        const staying = [];
+        const entering = [];
+
+        portfolioItems.forEach((item) => {
+          const wasVisible = firstRects.has(item);
+          const match = filter === "*" || item.classList.contains(filter);
+
+          item.classList.toggle("is-hidden", !match);
+
+          if (match && wasVisible) {
+            staying.push(item);
+          } else if (match && !wasVisible) {
+            entering.push(item);
+            item.style.opacity = "0";
+            item.style.transform = "translate3d(0, 16px, 0) scale(0.94)";
+          }
+        });
+
+        // Invert: offset staying cards back to their previous positions
+        staying.forEach((item) => {
+          const first = firstRects.get(item);
+          const last = item.getBoundingClientRect();
+          const dx = first.left - last.left;
+          const dy = first.top - last.top;
+          if (dx !== 0 || dy !== 0) {
+            item.style.transition = "none";
+            item.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          }
+        });
+
+        if (portfolioGrid) {
+          void portfolioGrid.offsetHeight;
+        }
+
+        // Play: animate staying cards to new slots & stagger entering cards in
+        window.requestAnimationFrame(() => {
+          staying.forEach((item) => {
+            item.style.transition = "transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)";
+            item.style.transform = "translate3d(0, 0, 0)";
+          });
+
+          entering.forEach((item, index) => {
+            const delay = Math.min(index * 45, 270);
+            item.style.transition = "opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)";
+            item.style.transitionDelay = `${delay}ms`;
+            item.style.opacity = "1";
+            item.style.transform = "translate3d(0, 0, 0) scale(1)";
+          });
+        });
+
+        filterCleanupTimer = window.setTimeout(() => {
+          portfolioItems.forEach(clearItemAnimationStyles);
+          filterCleanupTimer = null;
+        }, 700);
+      });
+    });
+  }
 })();
