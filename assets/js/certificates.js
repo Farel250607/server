@@ -103,6 +103,24 @@
       issuer: "PT Carano Integrasi Teknologi",
       url: "https://cit.co.id/",
       image: "assets/img/sertifikat/magang.webp"
+    },
+    orbitaws: {
+      title: "Melakukan Pelatihan Orbit AWS",
+      level: "Nasional",
+      category: "Pelatihan Orbit AWS",
+      date: "31 Desember 2025",
+      issuer: "Orbit Future Academy",
+      url: "https://orbitfutureacademy.com/id/aws-re-start/",
+      image: "assets/img/sertifikat/orbitaws.webp"
+    },
+    awsccp: {
+      title: "AWS Certified Cloud Practitioner",
+      level: "Internasional",
+      category: "Cloud Computing",
+      date: "16 Februari 2026",
+      issuer: "Amazon Web Services (AWS)",
+      url: "https://aws.amazon.com/verification",
+      image: "assets/img/sertifikat/awsccp.webp"
     }
   };
 
