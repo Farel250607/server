@@ -29,6 +29,15 @@
 
 <body class="index-page">
 
+  <div id="intro-3d" class="intro-3d" aria-hidden="true">
+    <div class="intro-3d-card">
+      <img src="assets/img/favi.png" alt="" class="intro-3d-logo" width="52" height="56">
+      <span class="intro-3d-name">M Farel Fresh Dani</span>
+      <span class="intro-3d-role">Network &amp; System Administrator</span>
+      <span class="intro-3d-bar"></span>
+    </div>
+  </div>
+
   <button type="button" class="header-toggle d-xl-none" aria-label="Buka menu navigasi" aria-controls="header" aria-expanded="false">
     <i class="bi bi-list" aria-hidden="true"></i>
   </button>
@@ -64,8 +73,9 @@
     <!-- Hero Section -->
     <section id="hero" class="hero section dark-background">
       <img src="assets/img/fotolatar.webp" alt="M Farel Fresh Dani" fetchpriority="high" decoding="async" width="1600" height="1067">
+      <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
 
-      <div class="container" data-reveal>
+      <div class="container hero-3d-content" data-reveal>
         <h2>M Farel Fresh Dani</h2>
         <p>I'm <span class="typed" data-typed-items="Network Engineer, Designer, Editing, Freelance">Network Engineer</span></p>
       </div>
@@ -221,269 +231,10 @@
           <button type="button" data-filter="kota" class="filter-btn" aria-pressed="false">Kota</button>
         </div>
 
-        <div class="row gy-4 portfolio-grid" data-reveal>
-
-          <div class="col-lg-4 col-md-6 portfolio-item internasional">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/awsccp.webp" alt="Sertifikat AWS Certified Cloud Practitioner" loading="lazy" decoding="async" width="997" height="736">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/awsccp.webp" title="AWS Certified Cloud Practitioner" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat AWS Certified Cloud Practitioner"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=awsccp" aria-label="Lihat detail sertifikat AWS Certified Cloud Practitioner"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Internasional</span>
-                <h3>AWS Certified Cloud Practitioner</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/awsccp.webp" title="AWS Certified Cloud Practitioner" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=awsccp"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item internasional">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/mtcna.webp" alt="Sertifikat MikroTik Certified Network Associate" loading="lazy" decoding="async" width="640" height="906">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/mtcna.webp" title="MikroTik Certified Network Associate" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat MTCNA"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=mtcna" aria-label="Lihat detail sertifikat MTCNA"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Internasional</span>
-                <h3>MikroTik Certified Network Associate</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/mtcna.webp" title="MikroTik Certified Network Associate" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=mtcna"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item nasional">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/moe.webp" alt="Medallion of Excellence LKS Tingkat Nasional 2024" loading="lazy" decoding="async" width="1400" height="991">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/moe.webp" title="Medallion of Excellence LKS Tingkat Nasional 2024" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Medallion of Excellence"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=moe" aria-label="Lihat detail sertifikat Medallion of Excellence"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Nasional</span>
-                <h3>Medallion of Excellence LKS Tingkat Nasional 2024</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/moe.webp" title="Medallion of Excellence LKS Tingkat Nasional 2024" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=moe"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item provinsi">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/lkssumbar.webp" alt="Juara 1 LKS Tingkat Provinsi Sumatera Barat" loading="lazy" decoding="async" width="1400" height="990">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/lkssumbar.webp" title="Juara 1 LKS Tingkat Provinsi Sumatera Barat" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat LKS Provinsi Sumatera Barat"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=lkssumbar" aria-label="Lihat detail sertifikat LKS Provinsi Sumatera Barat"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Provinsi</span>
-                <h3>Juara 1 LKS Tingkat Provinsi Sumatera Barat</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/lkssumbar.webp" title="Juara 1 LKS Tingkat Provinsi Sumatera Barat" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=lkssumbar"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item kota">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/lkspadang.webp" alt="Juara 1 LKS Tingkat Kota Padang" loading="lazy" decoding="async" width="856" height="602">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/lkspadang.webp" title="Juara 1 LKS Tingkat Kota Padang" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat LKS Kota Padang"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=lkskota" aria-label="Lihat detail sertifikat LKS Kota Padang"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Kota</span>
-                <h3>Juara 1 LKS Tingkat Kota Padang</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/lkspadang.webp" title="Juara 1 LKS Tingkat Kota Padang" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=lkskota"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item nasional">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/finalis.webp" alt="Finalis LKS Tingkat Nasional 2024" loading="lazy" decoding="async" width="1400" height="991">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/finalis.webp" title="Finalis LKS Tingkat Nasional 2024" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Finalis LKS Nasional"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=finalis" aria-label="Lihat detail sertifikat Finalis LKS Nasional"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Nasional</span>
-                <h3>Finalis LKS Tingkat Nasional 2024</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/finalis.webp" title="Finalis LKS Tingkat Nasional 2024" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=finalis"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item sumatera">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/juarasumatera.webp" alt="Juara 1 Sumatera Networking Competition VIII" loading="lazy" decoding="async" width="1400" height="990">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/juarasumatera.webp" title="Juara 1 Sumatera Networking Competition VIII" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Juara 1 SNC VIII"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=juarasnc" aria-label="Lihat detail sertifikat Juara 1 SNC VIII"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Sumatera</span>
-                <h3>Juara 1 Sumatera Networking Competition VIII</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/juarasumatera.webp" title="Juara 1 Sumatera Networking Competition VIII" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=juarasnc"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item provinsi">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/desainlogo.webp" alt="Juara 3 Desain Logo Tingkat Sumatera Barat" loading="lazy" decoding="async" width="1240" height="811">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/desainlogo.webp" title="Juara 3 Desain Logo Tingkat Sumatera Barat" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Desain Logo"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=desainlogo" aria-label="Lihat detail sertifikat Desain Logo"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Provinsi</span>
-                <h3>Juara 3 Desain Logo Tingkat Sumatera Barat</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/desainlogo.webp" title="Juara 3 Desain Logo Tingkat Sumatera Barat" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=desainlogo"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item kota">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/cerdascermat.webp" alt="Juara 1 Cerdas Cermat Networking Tingkat Kota Padang" loading="lazy" decoding="async" width="863" height="604">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/cerdascermat.webp" title="Juara 1 Cerdas Cermat Networking Tingkat Kota Padang" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Cerdas Cermat Networking"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=cerdascermat" aria-label="Lihat detail sertifikat Cerdas Cermat Networking"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Kota</span>
-                <h3>Juara 1 Cerdas Cermat Networking Tingkat Kota Padang</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/cerdascermat.webp" title="Juara 1 Cerdas Cermat Networking Tingkat Kota Padang" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=cerdascermat"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item nasional">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/orbitaws.webp" alt="Melakukan Pelatihan Orbit AWS" loading="lazy" decoding="async" width="1001" height="737">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/orbitaws.webp" title="Melakukan Pelatihan Orbit AWS" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Melakukan Pelatihan Orbit AWS"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=orbitaws" aria-label="Lihat detail sertifikat Melakukan Pelatihan Orbit AWS"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Nasional</span>
-                <h3>Melakukan Pelatihan Orbit AWS</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/orbitaws.webp" title="Melakukan Pelatihan Orbit AWS" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=orbitaws"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          
-          <div class="col-lg-4 col-md-6 portfolio-item sumatera">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/pesertasumatera.webp" alt="Peserta Sumatera Networking Competition VIII" loading="lazy" decoding="async" width="1400" height="990">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/pesertasumatera.webp" title="Peserta Sumatera Networking Competition VIII" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Peserta SNC VIII"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=finalissnc" aria-label="Lihat detail sertifikat Peserta SNC VIII"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Sumatera</span>
-                <h3>Peserta Sumatera Networking Competition VIII</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/pesertasumatera.webp" title="Peserta Sumatera Networking Competition VIII" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=finalissnc"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item provinsi">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/desainposter.webp" alt="Juara Harapan 1 Desain Poster Tingkat Sumatera Barat" loading="lazy" decoding="async" width="908" height="642">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/desainposter.webp" title="Juara Harapan 1 Desain Poster Tingkat Sumatera Barat" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Desain Poster"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=desainposter" aria-label="Lihat detail sertifikat Desain Poster"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Provinsi</span>
-                <h3>Juara Harapan 1 Desain Poster Tingkat Sumatera Barat</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/desainposter.webp" title="Juara Harapan 1 Desain Poster Tingkat Sumatera Barat" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=desainposter"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item kota">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb">
-                <img src="assets/img/sertifikat/magang.webp" alt="Sertifikat Magang di PT Carano Integrasi Teknologi" loading="lazy" decoding="async" width="908" height="639">
-                <div class="portfolio-overlay">
-                  <a href="assets/img/sertifikat/magang.webp" title="Magang Di PT Carano Integrasi Teknologi" data-gallery="sertifikat" class="glightbox" aria-label="Perbesar sertifikat Magang"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="sertifikat.html?id=magang" aria-label="Lihat detail sertifikat Magang"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
-                </div>
-              </div>
-              <div class="portfolio-caption">
-                <span class="portfolio-badge">Kota</span>
-                <h3>Magang Di PT Carano Integrasi Teknologi</h3>
-                <div class="portfolio-actions-mobile">
-                  <a href="assets/img/sertifikat/magang.webp" title="Magang Di PT Carano Integrasi Teknologi" data-gallery="sertifikat-mobile" class="glightbox"><i class="bi bi-zoom-in" aria-hidden="true"></i> Lihat</a>
-                  <a href="sertifikat.html?id=magang"><i class="bi bi-info-circle" aria-hidden="true"></i> Detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-        </div>
+        <div id="portfolio-grid" class="row gy-4 portfolio-grid"></div>
+        <noscript>
+          <p class="text-center text-muted">Aktifkan JavaScript untuk melihat daftar sertifikat &amp; penghargaan.</p>
+        </noscript>
       </div>
     </section>
 
@@ -561,6 +312,7 @@
   <script src="assets/vendor/glightbox/js/glightbox.min.js" defer></script>
 
   <!-- Main JS -->
+  <script src="assets/js/certificates.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 
 </body>
